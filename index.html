@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindScore — Student Mental Health Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ───────────── TOP NAV ───────────── -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="10" stroke="#1a6b4a" stroke-width="1.5"/>
+        <path d="M7 11c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4" stroke="#1a6b4a" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="11" cy="11" r="1.5" fill="#1a6b4a"/>
+      </svg>
+      <span>MindScore</span>
+    </div>
+    <p class="nav-tagline">modeled from your daily rhythm, not a diagnosis.</p>
+  </nav>
+
+  <!-- ───────────── MAIN LAYOUT ───────────── -->
+  <main class="layout">
+
+    <!-- LEFT — FORM PANEL -->
+    <section class="form-panel">
+
+      <div class="form-heading">
+        <h2>Mental Health Assessment</h2>
+        <p>Answer honestly — the model uses your daily habits, not medical data.</p>
+      </div>
+
+      <!-- SECTION 01 -->
+      <div class="form-section">
+        <div class="section-label"><span class="num">01</span> Profile</div>
+
+        <div class="row-3">
+          <div class="field">
+            <label>Age</label>
+            <input id="age" type="number" min="10" max="100" placeholder="22" />
+            <span class="hint">10 – 100</span>
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <div class="select-wrap">
+              <select id="gender">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+              <svg class="chevron" width="12" height="7" viewBox="0 0 12 7"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <label>Country</label>
+            <div class="select-wrap">
+              <select id="country">
+                <option value="">Select</option>
+                <option value="India">India</option>
+                <option value="USA">USA</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="UK">UK</option>
+                <option value="Germany">Germany</option>
+                <option value="Mexico">Mexico</option>
+                <option value="Turkey">Turkey</option>
+                <option value="France">France</option>
+                <option value="Other">Other</option>
+              </select>
+              <svg class="chevron" width="12" height="7" viewBox="0 0 12 7"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+            </div>
+            <span class="hint">Not listed? Pick Other.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 02 -->
+      <div class="form-section">
+        <div class="section-label"><span class="num">02</span> Academic & Digital Habits</div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Academic level</label>
+            <div class="select-wrap">
+              <select id="academic_level">
+                <option value="">Select</option>
+                <option value="High School">High School</option>
+                <option value="Undergraduate">Undergraduate</option>
+                <option value="Graduate">Graduate</option>
+              </select>
+              <svg class="chevron" width="12" height="7" viewBox="0 0 12 7"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <label>Most-used platform</label>
+            <div class="select-wrap">
+              <select id="most_used_platform">
+                <option value="">Select</option>
+                <option>Instagram</option>
+                <option>Facebook</option>
+                <option>Twitter</option>
+                <option>YouTube</option>
+                <option>TikTok</option>
+                <option>Snapchat</option>
+                <option>LinkedIn</option>
+                <option>WhatsApp</option>
+                <option>WeChat</option>
+                <option>LINE</option>
+                <option>KakaoTalk</option>
+                <option>VKontakte</option>
+              </select>
+              <svg class="chevron" width="12" height="7" viewBox="0 0 12 7"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Primary purpose</label>
+            <div class="select-wrap">
+              <select id="purpose_of_use">
+                <option value="">Select</option>
+                <option>Entertainment</option>
+                <option>Education</option>
+                <option>Networking</option>
+                <option>News</option>
+              </select>
+              <svg class="chevron" width="12" height="7" viewBox="0 0 12 7"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
+            </div>
+          </div>
+          <div class="field">
+            <label>Avg. daily screen time</label>
+            <div class="input-unit">
+              <input id="avg_daily_usage_hours" type="number" min="0" max="24" step="0.1" placeholder="0.0" />
+              <span class="unit">hrs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Daily phone unlocks</label>
+            <div class="input-unit">
+              <input id="daily_unlocks" type="number" min="0" placeholder="50" />
+            </div>
+          </div>
+          <div class="field"><!-- spacer --></div>
+        </div>
+      </div>
+
+      <!-- SECTION 03 -->
+      <div class="form-section">
+        <div class="section-label"><span class="num">03</span> Lifestyle & Stress</div>
+
+        <div class="row-3">
+          <div class="field">
+            <label>Study hours / day</label>
+            <div class="input-unit">
+              <input id="study_hours" type="number" min="0" max="24" step="0.1" placeholder="0.0" />
+              <span class="unit">hrs</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Physical activity / day</label>
+            <div class="input-unit">
+              <input id="physical_activity_hours" type="number" min="0" max="24" step="0.1" placeholder="0.0" />
+              <span class="unit">hrs</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Sleep / night</label>
+            <div class="input-unit">
+              <input id="sleep_hours_per_night" type="number" min="0" max="24" step="0.1" placeholder="0.0" />
+              <span class="unit">hrs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Perceived stress level</label>
+          <div class="stress-buttons" id="stressGroup">
+            <button type="button" class="stress-btn" data-value="Low">Low</button>
+            <button type="button" class="stress-btn" data-value="Medium">Medium</button>
+            <button type="button" class="stress-btn" data-value="High">High</button>
+            <button type="button" class="stress-btn" data-value="Very High">Very High</button>
+          </div>
+          <input type="hidden" id="stress_level" value="" />
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="submit-row">
+        <button class="submit-btn" id="predictBtn">
+          Generate Score
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- RIGHT — SCORE PANEL -->
+    <section class="score-panel" id="scorePanel">
+
+      <!-- Idle state -->
+      <div class="score-idle" id="scoreIdle">
+        <!-- decorative arc rings -->
+        <div class="arc-rings">
+          <div class="arc-ring r1"></div>
+          <div class="arc-ring r2"></div>
+          <div class="arc-ring r3"></div>
+          <div class="arc-ring r4"></div>
+          <div class="arc-ring r5"></div>
+        </div>
+        <p class="idle-title">Your score will appear here.</p>
+        <p class="idle-sub">Fill in the form and submit to generate a predicted mental health score from 0–10.</p>
+
+        <div class="reading-badge">
+          <span class="dot-pulse"></span>
+          Reading the signal…
+        </div>
+        <p class="idle-caption">Running your habits through the model.</p>
+
+        <!-- bottom dots -->
+        <div class="panel-dots">
+          <span class="pd active"></span>
+          <span class="pd"></span>
+          <span class="pd"></span>
+        </div>
+      </div>
+
+      <!-- Result state (hidden until predict) -->
+      <div class="score-result hidden" id="scoreResult">
+        <div class="arc-rings result-rings">
+          <div class="arc-ring r1"></div>
+          <div class="arc-ring r2"></div>
+          <div class="arc-ring r3"></div>
+          <div class="arc-ring r4"></div>
+          <div class="arc-ring r5"></div>
+        </div>
+
+        <div class="big-score" id="bigScore">—</div>
+        <div class="score-out">out of 10</div>
+        <div class="score-band" id="scoreBand"></div>
+
+        <div class="score-bar-wrap">
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="scoreBarFill"></div>
+          </div>
+          <div class="score-bar-labels">
+            <span>0</span><span>5</span><span>10</span>
+          </div>
+        </div>
+
+        <div class="insight-box" id="insightBox"></div>
+
+        <div class="recs-list" id="recsList"></div>
+
+        <button class="retake-btn" id="retakeBtn">← Retake</button>
+
+        <div class="panel-dots">
+          <span class="pd"></span>
+          <span class="pd active"></span>
+          <span class="pd"></span>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="loader-ring"></div>
+    <p>Analyzing…</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
