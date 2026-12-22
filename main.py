@@ -80,11 +80,12 @@ def predict(data: StudentData):
     )
 
 
-# ── Serve static UI ─────────────────────────────────────────
-# Mount static assets (style.css, script.js)
-app.mount("/static", StaticFiles(directory="."), name="static")
+# ── Serve static files (CSS, JS) ───────────────────────────
+# /static/style.css  and  /static/script.js
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 
-@app.get('/', response_class=FileResponse)
+# ── Serve the UI at root ────────────────────────────────────
+@app.get("/", response_class=FileResponse)
 def serve_ui():
-    return FileResponse('index.html')
+    return FileResponse("index.html")
